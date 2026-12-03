@@ -1,5 +1,8 @@
 # TCGAutils <a href='https://waldronlab.io/'><img src='https://raw.githubusercontent.com/Bioconductor/BiocStickers/master/TCGAutils/TCGAutils.png' align="right" height="139" /></a>
 
+[![R CMD check](https://github.com/waldronlab/TCGAutils/actions/workflows/ci.yml/badge.svg)](https://github.com/waldronlab/TCGAutils/actions/workflows/ci.yml)
+[![Codecov](https://codecov.io/gh/waldronlab/TCGAutils/graph/badge.svg)](https://codecov.io/gh/waldronlab/TCGAutils)
+
 The `TCGAutils` package provides a suite of helper functions that aid in
 the management and cleaning of data from The Cancer Genome Atlas (TCGA).
 
