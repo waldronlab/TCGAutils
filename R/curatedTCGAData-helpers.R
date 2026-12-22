@@ -1,9 +1,11 @@
+## GenomicFeatures, GenomicDataCommons, GenomeInfoDb, MultiAssayExperiment,
+## rvest and xml2 are called with `::` on purpose: importing them doubles
+## the package load time.
+
 #' @import methods
 #' @importFrom GenomicRanges GRanges GRangesList makeGRangesListFromDataFrame
 #' @importFrom GenomicRanges granges
 #' @importFrom Seqinfo genome genome<-
-#' @importFrom MultiAssayExperiment ExperimentList colData colData<- metadata
-#' @importFrom MultiAssayExperiment subsetByColumn experiments
 #' @importFrom utils data head read.delim
 #' @importFrom stats as.formula na.omit setNames
 #' @importFrom SummarizedExperiment SummarizedExperiment mcols mcols<- rowData
@@ -18,7 +20,10 @@ NULL
 ## disk when the package that provides its methods is not loaded
 .loadRaggedExperiment <- function(mae) {
     isRE <- vapply(
-        experiments(mae), inherits, logical(1L), "RaggedExperiment"
+        MultiAssayExperiment::experiments(mae),
+        inherits,
+        logical(1L),
+        "RaggedExperiment"
     )
     if (any(isRE))
         loadNamespace("RaggedExperiment")
@@ -81,7 +86,9 @@ getSubtypeMap <- function(multiassayexperiment) {
     if (!is(multiassayexperiment, "MultiAssayExperiment"))
         stop("Provide a 'MultiAssayExperiment' object")
 
-    frameMap <- metadata(colData(multiassayexperiment))[["subtypes"]]
+    frameMap <- S4Vectors::metadata(
+        MultiAssayExperiment::colData(multiassayexperiment)
+    )[["subtypes"]]
     frameMap[] <- lapply(frameMap, as.character)
 
     if (is.null(frameMap))
@@ -204,7 +211,7 @@ TCGAsplitAssays <- function(
     }
 
     validExp <- Filter(length, sampList)
-    exps <- experiments(multiassayexperiment)
+    exps <- MultiAssayExperiment::experiments(multiassayexperiment)
     exps <- exps[names(exps) %in% names(validExp)]
 
     egroups <- unlist(
@@ -226,13 +233,13 @@ TCGAsplitAssays <- function(
 
     sampmap <- generateMap(
         experiments = egroups,
-        colData = colData(multiassayexperiment),
+        colData = MultiAssayExperiment::colData(multiassayexperiment),
         idConverter = TCGAbarcode
     )
 
     setSlots(
         object = multiassayexperiment,
-        ExperimentList = ExperimentList(egroups),
+        ExperimentList = MultiAssayExperiment::ExperimentList(egroups),
         sampleMap = sampmap
     )
 }

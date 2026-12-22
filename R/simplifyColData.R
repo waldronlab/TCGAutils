@@ -33,7 +33,7 @@ mergeColData <- function(MultiAssayExperiment, colData) {
     if (is.null(rownames(colData)) && length(colData))
         stop("'colData' data must have rownames")
 
-    maeClinical <- colData(MultiAssayExperiment)
+    maeClinical <- MultiAssayExperiment::colData(MultiAssayExperiment)
     mergedClin <- merge(
         maeClinical,
         colData,
@@ -45,7 +45,7 @@ mergeColData <- function(MultiAssayExperiment, colData) {
 
     rownames(mergedClin) <- mergedClin[["Row.names"]]
     mergedClin <- mergedClin[, names(mergedClin) != "Row.names", drop = FALSE]
-    colData(MultiAssayExperiment) <- as(mergedClin, "DataFrame")
+    MultiAssayExperiment::colData(MultiAssayExperiment) <- as(mergedClin, "DataFrame")
     MultiAssayExperiment
 }
 
@@ -84,7 +84,7 @@ trimColData <- function(
 ) {
     if (!is(multiassayexperiment, "MultiAssayExperiment"))
         stop("Provide a 'MultiAssayExperiment' input")
-    DF <- colData(multiassayexperiment)
+    DF <- MultiAssayExperiment::colData(multiassayexperiment)
     keystring <- na.omit(keystring)
 
     NAabove <- vapply(DF, function(x) mean(is.na(x)) >= maxNAfrac, logical(1L))
@@ -99,7 +99,7 @@ trimColData <- function(
     keymatch <- apply(keymat, 1L, any)
 
     todrop <- NAabove | keymatch
-    colData(multiassayexperiment) <- DF[, !todrop]
+    MultiAssayExperiment::colData(multiassayexperiment) <- DF[, !todrop]
 
     multiassayexperiment
 }
