@@ -45,7 +45,10 @@ mergeColData <- function(MultiAssayExperiment, colData) {
 
     rownames(mergedClin) <- mergedClin[["Row.names"]]
     mergedClin <- mergedClin[, names(mergedClin) != "Row.names", drop = FALSE]
-    MultiAssayExperiment::colData(MultiAssayExperiment) <- as(mergedClin, "DataFrame")
+    MultiAssayExperiment::colData(MultiAssayExperiment) <- as(
+        mergedClin,
+        "DataFrame"
+    )
     MultiAssayExperiment
 }
 

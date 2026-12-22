@@ -6,8 +6,9 @@ test_that("sample functions work when RaggedExperiment is not loaded", {
 
     tables <- sampleTables(mae)
     expect_identical(names(tables), c("AA_RNASeq", "AA_CNASNP"))
-    for (tab in tables)
+    for (tab in tables) {
         expect_identical(c(tab), c("01" = 2L, "11" = 1L))
+    }
 
     primary <- TCGAprimaryTumors(mae)
     expect_identical(

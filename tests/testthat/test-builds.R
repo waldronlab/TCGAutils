@@ -87,7 +87,10 @@ test_that("extractBuild finds the first build in a string", {
     expect_identical(extractBuild("nocnv_hg19.seg.txt"), c(UCSC = "hg19"))
     expect_identical(extractBuild("hg18_hg19.txt"), c(UCSC = "hg18"))
     expect_identical(extractBuild("hg19_GRCh38.txt"), c(UCSC = "hg19"))
-    expect_identical(extractBuild("hg19_GRCh38.txt", "NCBI"), c(NCBI = "GRCh38"))
+    expect_identical(
+        extractBuild("hg19_GRCh38.txt", "NCBI"),
+        c(NCBI = "GRCh38")
+    )
     expect_identical(extractBuild("no_build.txt"), NA_character_)
     expect_identical(extractBuild(""), NA_character_)
 })
