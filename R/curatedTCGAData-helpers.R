@@ -11,8 +11,6 @@
 #' @importFrom stringr str_extract
 #' @importFrom SummarizedExperiment SummarizedExperiment mcols mcols<- rowData
 #' @importFrom SummarizedExperiment rowData<-
-#' @importFrom GenomicDataCommons files results_all select filter ids cases
-#' @importFrom GenomicDataCommons expand
 #' @importFrom S4Vectors isSingleNumber isSingleInteger isSingleString
 #' @importFrom S4Vectors DataFrame
 NULL

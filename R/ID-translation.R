@@ -60,11 +60,12 @@
 }
 
 .buildIDframe <- function(info, id_list) {
+    ids <- GenomicDataCommons::ids(info)
     barcodes_per_file <- lengths(id_list)
     # And build the data.frame
     data.frame(
-        id = rep(ids(info), barcodes_per_file),
-        barcode = if (!length(ids(info))) character(0L) else unlist(id_list),
+        id = rep(ids, barcodes_per_file),
+        barcode = if (!length(ids)) character(0L) else unlist(id_list),
         row.names = NULL,
         stringsAsFactors = FALSE
     )
@@ -189,7 +190,7 @@ UUIDtoBarcode <- function(
         from_type,
         case_id = identity,
         aliquot_ids = function(x) {
-            select(
+            GenomicDataCommons::select(
                 x = x,
                 fields = c(
                     APIendpoint,
@@ -197,16 +198,16 @@ UUIDtoBarcode <- function(
                 )
             )
         },
-        function(x) select(x = x, fields = APIendpoint)
+        function(x) GenomicDataCommons::select(x = x, fields = APIendpoint)
     )
 
     funcRes <- switch(
         from_type,
-        file_id = files(),
-        case_id = cases(),
-        aliquot_ids = cases()
+        file_id = GenomicDataCommons::files(),
+        case_id = GenomicDataCommons::cases(),
+        aliquot_ids = GenomicDataCommons::cases()
     )
-    info <- results_all(
+    info <- GenomicDataCommons::results_all(
         selector(
             GenomicDataCommons::filter(
                 funcRes,
@@ -278,10 +279,14 @@ UUIDtoUUID <- function(
         case_id = "cases.case_id",
         file_id = "files.file_id"
     )
-    apifun <- switch(to_type, file_id = cases(), case_id = files())
-    info <- results_all(
-        select(
-            filter(
+    apifun <- switch(
+        to_type,
+        file_id = GenomicDataCommons::cases(),
+        case_id = GenomicDataCommons::files()
+    )
+    info <- GenomicDataCommons::results_all(
+        GenomicDataCommons::select(
+            GenomicDataCommons::filter(
                 apifun,
                 as.formula(
                     paste("~ ", from_type, "%in% id_vector")
@@ -330,12 +335,12 @@ barcodeToUUID <-
     expander <- gsub("cases\\.", "", .barcode_files(bend, FALSE))
 
     pand <- switch(expander, cases = identity, function(x) {
-        expand(x = x, expand = expander)
+        GenomicDataCommons::expand(x = x, expand = expander)
     })
-    info <- results_all(
+    info <- GenomicDataCommons::results_all(
         pand(
-            x = filter(
-                cases(),
+            x = GenomicDataCommons::filter(
+                GenomicDataCommons::cases(),
                 as.formula(
                     paste("~ ", endtargets, "%in% barcodes")
                 )
@@ -348,7 +353,7 @@ barcodeToUUID <-
             stringsAsFactors = FALSE
         )
     } else {
-        idnames <- lapply(ids(info), function(ident) {
+        idnames <- lapply(GenomicDataCommons::ids(info), function(ident) {
             info[["samples"]][[ident]]
         })
         if (!identical(expander, "samples")) {
@@ -456,7 +461,7 @@ filenameToBarcode <- function(filenames) {
     allsvs <- all(endwithsvs)
     if (!allsvs && any(endwithsvs))
         stop("Some 'filenames' have an '.svs' extension, but not all.")
-    filesres <- files()
+    filesres <- GenomicDataCommons::files()
     endpoint <- "cases.samples.portions.analytes.aliquots.submitter_id"
     reselem <- "cases"
     if (allsvs) {
@@ -478,7 +483,7 @@ filenameToBarcode <- function(filenames) {
 
     info <- GenomicDataCommons::filter(filesres, ~ file_name %in% filenames) |>
         GenomicDataCommons::select(c("file_name", endpoint)) |>
-        results_all()
+        GenomicDataCommons::results_all()
 
     if (!length(info))
         stop("Query did not return any results. Check 'filenames' input.")
