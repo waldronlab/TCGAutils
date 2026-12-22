@@ -161,7 +161,7 @@ extractBuild <- function(string, build = c("UCSC", "NCBI")) {
             UCSC = "[Hh][Gg][0-9]{2}",
             NCBI = "[Gg][Rr][Cc][Hh][0-9]{2}"
         )
-        builds[[i]] <- stringr::str_extract(string, pattrn)
+        builds[[i]] <- regmatches(string, regexpr(pattrn, string))[1L]
     }
     builds <- Filter(function(x) !is.na(x), builds)
     if (!length(builds)) {

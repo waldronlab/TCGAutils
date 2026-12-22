@@ -36,7 +36,6 @@ Imports:
     S4Vectors,
     Seqinfo,
     stats,
-    stringr,
     SummarizedExperiment,
     utils,
     xml2
