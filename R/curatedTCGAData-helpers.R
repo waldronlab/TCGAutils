@@ -19,6 +19,18 @@ NULL
 
 ## Helpers for downloaded objects
 
+## colnames() silently returns character(0) for a RaggedExperiment read from
+## disk when the package that provides its methods is not loaded
+.loadRaggedExperiment <- function(mae) {
+    isRE <- vapply(
+        experiments(mae), inherits, logical(1L), "RaggedExperiment"
+    )
+    if (any(isRE))
+        loadNamespace("RaggedExperiment")
+    invisible(NULL)
+}
+
+
 #' @name curatedTCGAData-helpers
 #'
 #' @title Helper functions for managing MultiAssayExperiment from
@@ -238,6 +250,7 @@ TCGAsplitAssays <- function(
 #'     Display all the available samples in each of the assays
 #' @export
 sampleTables <- function(multiassayexperiment, vial = FALSE) {
+    .loadRaggedExperiment(multiassayexperiment)
     lapply(colnames(multiassayexperiment), function(x) {
         scodes <- TCGAbarcode(x, participant = FALSE, sample = TRUE)
         if (!vial) {
