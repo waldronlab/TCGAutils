@@ -1,5 +1,3 @@
-#' @importFrom GenomeInfoDb keepStandardChromosomes seqlevelsStyle
-#' @importFrom GenomeInfoDb seqlevelsStyle<-
 #' @importFrom BiocBaseUtils isScalarCharacter isCharacter
 NULL
 
@@ -107,11 +105,11 @@ NULL
         TxDb.Hsapiens.UCSC.hg19.knownGene::TxDb.Hsapiens.UCSC.hg19.knownGene
     }
 
-    gn <- keepStandardChromosomes(
+    gn <- GenomeInfoDb::keepStandardChromosomes(
         GenomicFeatures::genes(txdb),
         pruning.mode = "coarse"
     )
-    seqlevelsStyle(gn) <- "NCBI"
+    GenomeInfoDb::seqlevelsStyle(gn) <- "NCBI"
 
     names(gn) <- AnnotationDbi::mapIds(
         org.Hs.eg.db::org.Hs.eg.db,
@@ -132,8 +130,8 @@ NULL
     miR <- mirnas_gr[
         mcols(mirnas_gr)[["type"]] %in% c("miRNA", "microRNA", "tRNA")
     ]
-    miR <- keepStandardChromosomes(miR, pruning.mode = "coarse")
-    seqlevelsStyle(miR) <- "NCBI"
+    miR <- GenomeInfoDb::keepStandardChromosomes(miR, pruning.mode = "coarse")
+    GenomeInfoDb::seqlevelsStyle(miR) <- "NCBI"
 
     names(miR) <- mcols(miR)[["Name"]]
     .makeMiRNAListRanges(x, miR)
@@ -163,7 +161,7 @@ NULL
         lapply(clist, function(x) Locations[, x])
     )
     names(gps) <- rownames(Locations)
-    seqlevelsStyle(gps) <- "NCBI"
+    GenomeInfoDb::seqlevelsStyle(gps) <- "NCBI"
 
     .makeListRanges(x, gps)
 }
@@ -341,11 +339,11 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
     gn <- GenomicFeatures::genes(
         TxDb.Hsapiens.UCSC.hg19.knownGene::TxDb.Hsapiens.UCSC.hg19.knownGene
     )
-    gn <- keepStandardChromosomes(
+    gn <- GenomeInfoDb::keepStandardChromosomes(
         GenomicRanges::granges(gn),
         pruning.mode = "coarse"
     )
-    seqlevelsStyle(gn) <- "NCBI"
+    GenomeInfoDb::seqlevelsStyle(gn) <- "NCBI"
     names(gn) <- AnnotationDbi::mapIds(
         org.Hs.eg.db::org.Hs.eg.db,
         names(gn),
@@ -369,8 +367,8 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
     isMut <- function(x) grepl("Mutation", names(x))
 
     for (i in which(isMut(obj))) {
-        sqls <- seqlevelsStyle(obj[[i]])
-        seqlevelsStyle(gn) <- sqls
+        sqls <- GenomeInfoDb::seqlevelsStyle(obj[[i]])
+        GenomeInfoDb::seqlevelsStyle(gn) <- sqls
         ## remove patch release info
         gname <- genome(gn)
         genome(gn) <- gsub("\\.p[0-9]{1,2}$", "", genome(gn))
@@ -395,8 +393,8 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
         obj <- c(obj, el)
     }
     for (i in which(isRE(obj) & !isMut(obj))) {
-        sqls <- seqlevelsStyle(obj[[i]])
-        seqlevelsStyle(gn) <- sqls
+        sqls <- GenomeInfoDb::seqlevelsStyle(obj[[i]])
+        GenomeInfoDb::seqlevelsStyle(gn) <- sqls
         suppressWarnings(
             cn <- RaggedExperiment::qreduceAssay(
                 obj[[i]],
