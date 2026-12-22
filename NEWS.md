@@ -1,3 +1,15 @@
+## Changes in version 1.36.0
+
+### Bug fixes and minor improvements
+
+* `TCGAutils` loads in about half the time. Packages such as `GenomicFeatures`,
+`GenomicDataCommons`, and `MultiAssayExperiment` are now loaded when a function
+first needs them (#46, @LiNk-NY).
+* `sampleTables`, `TCGAprimaryTumors`, and `TCGAsplitAssays` no longer fail on
+objects that contain a `RaggedExperiment` when that package is not loaded
+(#46, @LiNk-NY).
+* `stringr` is no longer a dependency (#46, @LiNk-NY).
+
 ## Changes in version 1.30.0
 
 ### Significant User-visible changes
