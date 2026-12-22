@@ -14,7 +14,7 @@ NULL
     if (missing(pattern) || !isScalarCharacter(pattern))
         stop("<internal> Provide a single 'pattern' value to search for")
     vapply(
-        experiments(mae),
+        MultiAssayExperiment::experiments(mae),
         function(y) {
             .checkHas(x = y, pattern = pattern) &&
                 (is(y, "SummarizedExperiment") &&
@@ -361,8 +361,14 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
         any(scores != "Silent")
     }
 
-    isRE <-
-        function(x) vapply(experiments(x), is, logical(1L), "RaggedExperiment")
+    isRE <- function(x) {
+        vapply(
+            MultiAssayExperiment::experiments(x),
+            is,
+            logical(1L),
+            "RaggedExperiment"
+        )
+    }
 
     isMut <- function(x) grepl("Mutation", names(x))
 
@@ -388,7 +394,7 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
             mutations[!remove.rows, ],
             rowRanges = mut_ranges
         )
-        el <- ExperimentList(x = mutations)
+        el <- MultiAssayExperiment::ExperimentList(x = mutations)
         names(el) <- paste0(names(obj)[i], suffix)
         obj <- c(obj, el)
     }
@@ -409,7 +415,7 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
             cn[!remove.rows, ],
             rowRanges = gn[!remove.rows]
         )
-        el <- ExperimentList(x = cn)
+        el <- MultiAssayExperiment::ExperimentList(x = cn)
         names(el) <- paste0(names(obj)[i], suffix)
         obj <- c(obj, el)
     }

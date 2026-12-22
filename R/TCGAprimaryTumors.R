@@ -21,7 +21,7 @@ TCGAprimaryTumors <- function(multiassayexperiment) {
         stop("Provide a 'MultiAssayExperiment' object as input")
     .loadRaggedExperiment(multiassayexperiment)
 
-    exptnames <- names(experiments(multiassayexperiment))
+    exptnames <- names(MultiAssayExperiment::experiments(multiassayexperiment))
     dcodes <- vapply(strsplit(exptnames, "_"), `[[`, character(1L), 1L)
 
     primaries <- ifelse(dcodes == "LAML", "03", "01")

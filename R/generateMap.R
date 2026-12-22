@@ -53,7 +53,7 @@ generateMap <- function(
     ...
 ) {
     if (!is(experiments, "ExperimentList")) {
-        experiments <- ExperimentList(experiments)
+        experiments <- MultiAssayExperiment::ExperimentList(experiments)
     }
     samps <- colnames(experiments)
     expnames <- names(samps)
