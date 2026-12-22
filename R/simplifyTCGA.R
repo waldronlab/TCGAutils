@@ -1,4 +1,3 @@
-#' @importFrom GenomicFeatures genes
 #' @importFrom GenomeInfoDb keepStandardChromosomes seqlevelsStyle
 #' @importFrom GenomeInfoDb seqlevelsStyle<-
 #' @importFrom BiocBaseUtils isScalarCharacter isCharacter
@@ -339,7 +338,7 @@ CpGtoRanges <- function(obj, keep.assay = FALSE, unmapped = TRUE) {
 #' @export
 qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
     checkInstalled(c("TxDb.Hsapiens.UCSC.hg19.knownGene", "org.Hs.eg.db"))
-    gn <- genes(
+    gn <- GenomicFeatures::genes(
         TxDb.Hsapiens.UCSC.hg19.knownGene::TxDb.Hsapiens.UCSC.hg19.knownGene
     )
     gn <- keepStandardChromosomes(
