@@ -1,6 +1,4 @@
 #' @import methods
-#' @importFrom xml2 read_html
-#' @importFrom rvest html_nodes html_attr
 #' @importFrom GenomicRanges GRanges GRangesList makeGRangesListFromDataFrame
 #' @importFrom GenomicRanges granges
 #' @importFrom Seqinfo genome genome<-
@@ -8,7 +6,6 @@
 #' @importFrom MultiAssayExperiment subsetByColumn experiments
 #' @importFrom utils data head read.delim
 #' @importFrom stats as.formula na.omit setNames
-#' @importFrom stringr str_extract
 #' @importFrom SummarizedExperiment SummarizedExperiment mcols mcols<- rowData
 #' @importFrom SummarizedExperiment rowData<-
 #' @importFrom S4Vectors isSingleNumber isSingleInteger isSingleString
