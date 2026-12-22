@@ -107,8 +107,8 @@ oncoPrintTCGA <-
     gn <- sort(.getGN(genomeannot))
     gn <- BiocGenerics::unstrand(gn)
     gn <- gn[!is.na(names(gn))]
-    sqls <- seqlevelsStyle(ragex)
-    seqlevelsStyle(gn) <- sqls
+    sqls <- GenomeInfoDb::seqlevelsStyle(ragex)
+    GenomeInfoDb::seqlevelsStyle(gn) <- sqls
 
     simplify_fun <- function(scores, ranges, qranges)
     {
