@@ -39,6 +39,7 @@ Authors:
 Other contributors:
 \itemize{
   \item Sean Davis [contributor]
+  \item Fabio Da Col [contributor]
   \item NCI (GrantNo.: U24CA289073) [funder]
 }
 

@@ -16,6 +16,8 @@
 #'
 #' @return A `MultiAssayExperiment` with imputed assays values
 #'
+#' @author F. Da Col, M. Ramos
+#'
 #' @examples
 #'
 #' example(getSubtypeMap)

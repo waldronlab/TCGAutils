@@ -53,3 +53,6 @@ gbm <-
 imputeAssay(gbm, i = "RPPA_matrix")
 
 }
+\author{
+F. Da Col, M. Ramos
+}

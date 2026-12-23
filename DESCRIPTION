@@ -13,6 +13,7 @@ Authors@R: c(
            comment = c(ORCID = "0000-0002-3242-0582")),
     person("Lucas", "Schiffer", role = "aut"),
     person("Sean", "Davis", role = "ctb"),
+    person("Fabio", "Da Col", role = "ctb"),
     person("Levi", "Waldron", role = "aut"),
     person("NCI", role = "fnd",
            comment = c(GrantNo. = "U24CA289073"))
