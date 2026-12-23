@@ -187,9 +187,10 @@ look up CpG probes and convert to genomic coordinates with `CpGtoRanges`.
 The function provides two assays, one with mapped probes and the other with
 unmapped probes. Excluding unmapped probes can be done by setting the
 `unmapped` argument to `FALSE`. This will run for both types of methylation
-data (27k and 450k).
+data (27k and 450k). The code below only runs when the annotation package is
+installed.
 
-```{r}
+```{r, eval=requireNamespace("IlluminaHumanMethylation450kanno.ilmn12.hg19", quietly = TRUE)}
 methcoad <- CpGtoRanges(coad)
 ```
 

@@ -243,7 +243,7 @@ NULL
 #'
 #' @author L. Waldron, M. Ramos
 #'
-#' @examples
+#' @examplesIf requireNamespace("Bioc.gff", quietly = TRUE)
 #' library(curatedTCGAData)
 #' library(GenomeInfoDb)
 #'

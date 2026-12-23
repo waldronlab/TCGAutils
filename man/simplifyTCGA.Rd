@@ -100,6 +100,7 @@ for datasets that are provided against a different reference genome (usually
 }
 
 \examples{
+\dontshow{if (requireNamespace("Bioc.gff", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 library(curatedTCGAData)
 library(GenomeInfoDb)
 
@@ -120,7 +121,7 @@ genome(rex) <- tgenome
 accmae[["ACC_Mutation-20160128"]] <- rex
 
 simplifyTCGA(accmae, redownload = TRUE)
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 L. Waldron, M. Ramos
