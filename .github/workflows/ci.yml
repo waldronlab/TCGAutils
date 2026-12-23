@@ -20,6 +20,7 @@ jobs:
       ## minfi and Bioc.gff are not available in Bioconductor 3.25; remove this
       ## once they can be installed again
       force_suggests: false
+      coverage_type: 'all'
       enable_pkgdown: true
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
