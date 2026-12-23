@@ -17,6 +17,9 @@ jobs:
     with:
       rcmdcheck_error_on: 'warning'
       bioccheck_error_on: 'error'
+      ## minfi and Bioc.gff are not available in Bioconductor 3.25; remove this
+      ## once they can be installed again
+      force_suggests: false
       enable_pkgdown: true
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
