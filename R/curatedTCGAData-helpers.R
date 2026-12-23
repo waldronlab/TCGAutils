@@ -16,16 +16,20 @@ NULL
 
 ## Helpers for downloaded objects
 
-## colnames() silently returns character(0) for a RaggedExperiment read from
-## disk when the package that provides its methods is not loaded
-.loadRaggedExperiment <- function(mae) {
-    isRE <- vapply(
+## Which experiments in a MultiAssayExperiment are RaggedExperiment objects
+.isRaggedExperiment <- function(mae) {
+    vapply(
         MultiAssayExperiment::experiments(mae),
         inherits,
         logical(1L),
         "RaggedExperiment"
     )
-    if (any(isRE))
+}
+
+## colnames() silently returns character(0) for a RaggedExperiment read from
+## disk when the package that provides its methods is not loaded
+.loadRaggedExperiment <- function(mae) {
+    if (any(.isRaggedExperiment(mae)))
         loadNamespace("RaggedExperiment")
     invisible(NULL)
 }
