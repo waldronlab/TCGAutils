@@ -1,7 +1,7 @@
 Package: TCGAutils
 Title: TCGA utility functions for data management
-Version: 1.35.2
-Date: 2026-07-02
+Version: 1.35.3
+Date: 2026-12-22
 Description: A suite of helper functions for checking and manipulating TCGA
   data including data obtained from the curatedTCGAData experiment package.
   These functions aim to simplify and make working with TCGA data more
