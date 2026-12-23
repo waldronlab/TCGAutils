@@ -361,15 +361,6 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
         any(scores != "Silent")
     }
 
-    isRE <- function(x) {
-        vapply(
-            MultiAssayExperiment::experiments(x),
-            is,
-            logical(1L),
-            "RaggedExperiment"
-        )
-    }
-
     isMut <- function(x) grepl("Mutation", names(x))
 
     for (i in which(isMut(obj))) {
@@ -398,7 +389,7 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
         names(el) <- paste0(names(obj)[i], suffix)
         obj <- c(obj, el)
     }
-    for (i in which(isRE(obj) & !isMut(obj))) {
+    for (i in which(.isRaggedExperiment(obj) & !isMut(obj))) {
         sqls <- GenomeInfoDb::seqlevelsStyle(obj[[i]])
         GenomeInfoDb::seqlevelsStyle(gn) <- sqls
         suppressWarnings(
@@ -420,7 +411,7 @@ qreduceTCGA <- function(obj, keep.assay = FALSE, suffix = "_simplified") {
         obj <- c(obj, el)
     }
     if (!keep.assay) {
-        obj <- obj[,, !isRE(obj)]
+        obj <- obj[,, !.isRaggedExperiment(obj)]
     }
     return(obj)
 }
