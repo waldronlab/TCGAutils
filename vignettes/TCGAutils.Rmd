@@ -14,7 +14,7 @@ vignette: >
 
 # Overview
 
-```{r,include=FALSE,results="hide",message=FALSE,warning=FALSE}
+```{r setup,include=FALSE,results="hide",message=FALSE,warning=FALSE}
 library(BiocStyle)
 ```
 
@@ -33,7 +33,7 @@ It includes:
 
 # Installation
 
-```{r, eval=FALSE}
+```{r install, eval=FALSE}
 if (!require("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install("TCGAutils")
@@ -41,7 +41,7 @@ BiocManager::install("TCGAutils")
 
 Required packages for this vignette:
 
-```{r,include=TRUE,results="hide",message=FALSE,warning=FALSE}
+```{r load-packages,include=TRUE,results="hide",message=FALSE,warning=FALSE}
 library(TCGAutils)
 library(curatedTCGAData)
 library(MultiAssayExperiment)
@@ -63,7 +63,7 @@ useful operations on these `MultiAssayExperiment` objects.
 For a list of all available data types, use `dry.run = TRUE` and an
 asterisk `*` as the assay input value:
 
-```{r}
+```{r curated-dry-run}
 curatedTCGAData("COAD", "*", dry.run = TRUE, version = "1.1.38")
 ```
 
@@ -71,7 +71,7 @@ In this example, we download part of the Colon Adenocarcinoma (COAD) dataset
 using `curatedTCGAData` via `ExperimentHub`. This command will download
 data types such as `CNASeq`, `Mutation`, etc.:
 
-```{r,include=TRUE,results="hide",message=FALSE,warning=FALSE}
+```{r curated-download,include=TRUE,results="hide",message=FALSE,warning=FALSE}
 coad <- curatedTCGAData(
     diseaseCode = "COAD", assays = c("CNASeq", "Mutation", "miRNA*",
     "RNASeq2*", "mRNAArray", "Methyl*"), version = "1.1.38", dry.run = FALSE
@@ -83,14 +83,14 @@ coad <- curatedTCGAData(
 The `sampleTables` function gives a tally of available
 samples in the dataset based on the TCGA barcode information.
 
-```{r}
+```{r sample-tables}
 sampleTables(coad)
 ```
 
 For reference in interpreting the sample type codes, see the `sampleTypes`
 table:
 
-```{r}
+```{r sample-types}
 data("sampleTypes")
 head(sampleTypes)
 ```
@@ -108,7 +108,7 @@ normal) into different assays of the `MultiAssayExperiment` by taking a vector
 of sample codes, and partitioning the current assays into assays with an
 appended sample code:
 
-```{r}
+```{r split-assays}
 (tnmae <- TCGAsplitAssays(coad, c("01", "11")))
 ```
 
@@ -123,7 +123,7 @@ eliminates any profiles not present across all assays and ensures identical
 ordering of profiles (columns) in each assay. In this example, it will match
 tumors to adjacent normals in subsequent assays:
 
-```{r}
+```{r matched-assays}
 (matchmae <- as(tnmae[, , c(4, 6, 7)], "MatchedAssayExperiment"))
 ```
 
@@ -136,7 +136,7 @@ slot of `MultiAssayExperiment` objects downloaded from `curatedTCGAData`.
 These subtypes were manually curated from the supplemental tables of all
 primary TCGA publications:
 
-```{r}
+```{r subtype-map}
 getSubtypeMap(coad)
 ```
 
@@ -149,7 +149,7 @@ which are the only ones provided by most other TCGA analysis tools.
 Users may then use these variable names for subsetting or analysis, and may
 even want to subset the `colData` to only these commonly used variables.
 
-```{r}
+```{r clinical-names}
 getClinicalNames("COAD")
 ```
 
@@ -159,7 +159,7 @@ differentiated with `x` and `y`. For example, `vital_status` in this case
 corresponds to two different variables obtained from the pipeline. One variable
 is interger type and the other character:
 
-```{r}
+```{r vital-status}
 class(colData(coad)[["vital_status.x"]])
 class(colData(coad)[["vital_status.y"]])
 
@@ -190,7 +190,7 @@ unmapped probes. Excluding unmapped probes can be done by setting the
 data (27k and 450k). The code below only runs when the annotation package is
 installed.
 
-```{r, eval=requireNamespace("IlluminaHumanMethylation450kanno.ilmn12.hg19", quietly = TRUE)}
+```{r cpg-to-ranges, eval=requireNamespace("IlluminaHumanMethylation450kanno.ilmn12.hg19", quietly = TRUE)}
 methcoad <- CpGtoRanges(coad)
 ```
 
@@ -211,7 +211,7 @@ dataset `COAD_Mutation-20160128` according to the
 [NCBI website](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.12/)
 and we then use `seqlevelsStyle` to match the `UCSC` style in the chain.
 
-```{r}
+```{r mutation-genome}
 rag <- "COAD_Mutation-20160128"
 # add the appropriate genome annotation
 genome(coad[[rag]]) <- "NCBI36"
@@ -229,12 +229,12 @@ query to find the file. You can also query with terms such as
 `c("Homo sapiens", "chain", "hg18", "hg19")` in the query function. We are
 specifically looking for the chain file "hg18ToHg19.over.chain.gz".
 
-```{r,include=TRUE,results="hide",message=FALSE,warning=FALSE}
+```{r annotation-hub,include=TRUE,results="hide",message=FALSE,warning=FALSE}
 library(AnnotationHub)
 ah <- AnnotationHub()
 ```
 
-```{r}
+```{r liftover-chain}
 query(ah, "hg18ToHg19.over.chain.gz")
 chain <- ah[["AH14220"]]
 ranges19 <- rtracklayer::liftOver(rowRanges(coad[[rag]]), chain)
@@ -250,7 +250,7 @@ process and replace the ranges in the original `RaggedExperiment` with the
 replacement method. Finally, we put the `RaggedExperiment` object back into the
 `MultiAssayExperiment`.
 
-```{r}
+```{r liftover-replace}
 re19 <- coad[[rag]][as.logical(lengths(ranges19))]
 ranges19 <- unlist(ranges19)
 genome(ranges19) <- "hg19"
@@ -262,7 +262,7 @@ rowRanges(re19)
 
 Now that we have matching builds, we can finally run the `qreduceTCGA` function.
 
-```{r}
+```{r qreduce-tcga}
 coad <- qreduceTCGA(coad, keep.assay = TRUE)
 ```
 
@@ -273,7 +273,7 @@ utility function converts genes to genomic ranges and replaces existing
 assays with `RangedSummarizedExperiment` objects. Gene annotations are given
 as 'hg19' genomic regions.
 
-```{r}
+```{r symbols-to-ranges}
 symbolsToRanges(coad)
 ```
 
@@ -290,7 +290,7 @@ Due to file name length, Windows may not be able to read / display all files.
 The workaround uses the `fileNames` argument from a character vector of file
 names and will convert them to TCGA barcodes.
 
-```{r}
+```{r exon-files}
 ## Load example file found in package
 pkgDir <- system.file("extdata", package = "TCGAutils", mustWork = TRUE)
 exonFile <- list.files(pkgDir, pattern = "cation\\.txt$", full.names = TRUE)
@@ -317,7 +317,7 @@ Other processed, genomic range-based data from TCGA data can be imported using
 alterations from *bladder urothelial carcinoma* (BLCA) was obtained from the
 Genomic Data Commons and is included in `TCGAUtils` as an example:
 
-```{r}
+```{r copy-number}
 grlFile <- system.file("extdata", "blca_cnaseq.txt", package = "TCGAutils")
 grl <- read.table(grlFile)
 head(grl)
@@ -334,7 +334,7 @@ This function is only used for converting the `FirehoseGISTIC` class of the
 `r Biocpkg("RTCGAToolbox")` package. It allows the user to obtain thresholded
 by gene data, probabilities and peak regions.
 
-```{r}
+```{r gistic-peaks}
 tempDIR <- tempdir()
 co <- getFirehoseData("COAD", clinical = FALSE, GISTIC = TRUE,
     destdir = tempDIR)
@@ -354,7 +354,7 @@ convenience function can be used, for example, to add subtype information
 available for a subset of patients to the `colData`. Here is a simplified
 example of adding a column to the `colData` `DataFrame`:
 
-```{r}
+```{r merge-coldata}
 race_df <- DataFrame(race_f = factor(colData(coad)[["race"]]),
     row.names = rownames(colData(coad)))
 mergeColData(coad, race_df)
@@ -385,7 +385,7 @@ a single UUID lookup. This will allow one to map old UUIDs with new ones in
 order to run a translation query. Old UUIDs have been removed from the API and
 can no longer be translated by the functions provided in this package.
 
-```{r}
+```{r uuid-history}
 UUIDhistory("0001801b-54b0-4551-8d7a-d66fb59429bf")
 ```
 
@@ -403,7 +403,7 @@ translation between vectors of these identifiers.
 Here we translate the first two TCGA barcodes of the previous copy-number
 alterations dataset to UUID:
 
-```{r}
+```{r barcode-to-uuid}
 (xbarcode <- head(colnames(coad)[["COAD_CNASeq-20160128_simplified"]], 4L))
 barcodeToUUID(xbarcode)
 ```
@@ -412,21 +412,21 @@ barcodeToUUID(xbarcode)
 
 Here we have a known case UUID that we want to translate into a TCGA barcode.
 
-```{r}
+```{r case-uuid-to-barcode}
 UUIDtoBarcode("ae55b2d3-62a1-419e-9f9a-5ddfac356db4", from_type = "case_id")
 ```
 
 In cases where we want to translate a known file UUID to the associated TCGA
 patient barcode, we can use `UUIDtoBarcode`.
 
-```{r}
+```{r file-uuid-to-barcode}
 UUIDtoBarcode("b4bce3ff-7fdc-4849-880b-56f2b348ceac", from_type = "file_id")
 ```
 
 Translating aliquot UUIDs is also possible by providing a known aliquot UUID to
 the function and giving a `from_type`, "aliquot_ids":
 
-```{r}
+```{r aliquot-uuid-to-barcode}
 UUIDtoBarcode("d85d8a17-8aea-49d3-8a03-8f13141c163b", from_type = "aliquot_ids")
 ```
 
@@ -440,7 +440,7 @@ get the associated file UUIDs using `UUIDtoUUID`. Note that this translation
 is a one to many relationship, thus yielding a `data.frame` of file UUIDs for a
 single case UUID.
 
-```{r}
+```{r uuid-to-uuid}
 head(UUIDtoUUID("ae55b2d3-62a1-419e-9f9a-5ddfac356db4", to_type = "file_id"))
 ```
 
@@ -458,7 +458,7 @@ Several functions exist for working with TCGA barcodes, the main function being
 `TCGAbarcode`. It takes a TCGA barcode and returns information about
 participant, sample, and/or portion.
 
-```{r}
+```{r parse-barcodes}
 ## Return participant barcodes
 TCGAbarcode(xbarcode, participant = TRUE)
 
@@ -478,7 +478,7 @@ Based on lookup table values, the user can select certain sample types from a
 vector of sample barcodes. Below we select "Primary Solid Tumors" from a vector
 of barcodes, returning a logical vector identifying the matching samples.
 
-```{r}
+```{r sample-select}
 ## Select primary solid tumors
 TCGAsampleSelect(xbarcode, "01")
 
@@ -491,7 +491,7 @@ TCGAsampleSelect(xbarcode, "10")
 We provide a `TCGAprimaryTumors` helper function to facilitate the selection
 of primary tumor samples only:
 
-```{r}
+```{r primary-tumors}
 TCGAprimaryTumors(coad)
 ```
 
@@ -501,7 +501,7 @@ The straightforward `TCGAbiospec` function will take the information contained
 in the TCGA barcode and display it in `data.frame` format with appropriate
 column names.
 
-```{r}
+```{r biospec}
 TCGAbiospec(xbarcode)
 ```
 
@@ -515,7 +515,7 @@ argument identifies the mutation type column within the data.
 
 **Note**. Functionality streamlined from the `ComplexHeatmap` package.
 
-```{r}
+```{r oncoprint}
 oncoPrintTCGA(coad, matchassay = rag)
 ```
 
@@ -528,7 +528,7 @@ The `TCGAutils` package provides several helper datasets for working with TCGA b
 As shown previously, the reference dataset `sampleTypes` defines sample codes
 and their sample types (see `?sampleTypes` for source url).
 
-```{r}
+```{r sample-type-lookup}
 ## Obtained previously
 sampleCodes <- TCGAbarcode(xbarcode, participant = FALSE, sample = TRUE)
 
@@ -550,7 +550,7 @@ clinical and pathological variables, with follow-ups merged) from each
 pathological, and biospecimen data and contain many more variables than the ones
 listed here.
 
-```{r}
+```{r clinical-names-data}
 data("clinicalNames")
 
 clinicalNames
@@ -560,6 +560,6 @@ lengths(clinicalNames)
 
 # `sessionInfo`
 
-```{r}
+```{r session-info}
 sessionInfo()
 ```
