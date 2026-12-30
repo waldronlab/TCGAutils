@@ -10,7 +10,7 @@ objects that contain a `RaggedExperiment` when that package is not loaded
 (#46, @LiNk-NY).
 * `stringr` is no longer a dependency (#46, @LiNk-NY).
 * `generateMap` converts identifiers one assay at a time. It no longer warns
-when assays have TCGA barcodes of different lengths (@LiNk-NY).
+when assays have TCGA barcodes of different lengths (#51, @LiNk-NY).
 
 ## Changes in version 1.30.0
 
