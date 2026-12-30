@@ -22,6 +22,8 @@ objects.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://github.com/waldronlab/TCGAutils}
+  \item \url{https://waldronlab.github.io/TCGAutils}
   \item Report bugs at \url{https://github.com/waldronlab/TCGAutils/issues}
 }
 

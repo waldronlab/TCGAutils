@@ -68,6 +68,8 @@ Suggests:
 License: Artistic-2.0
 Roxygen: list(markdown = TRUE)
 Encoding: UTF-8
+URL: https://github.com/waldronlab/TCGAutils,
+    https://waldronlab.github.io/TCGAutils
 BugReports: https://github.com/waldronlab/TCGAutils/issues
 biocViews: Software, WorkflowStep, Preprocessing, DataImport
 VignetteBuilder: knitr
