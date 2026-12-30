@@ -11,8 +11,8 @@
 #' @param colData A `data.frame` of clinical data with patient identifiers
 #' as rownames
 #' @param idConverter A function to be used against the sample or specimen
-#' identifiers to match those in the rownames of the `colData`
-#' (default NULL)
+#' identifiers to match those in the rownames of the `colData`. It is
+#' called once for each assay that has samples (default `identity`)
 #' @param sampleCol A single string indicating the sample identifiers
 #' column in the colData dataset
 #' @param patientCol A single string indicating the patient identifiers
@@ -103,7 +103,12 @@ generateMap <- function(
         )
         autoMap[["assay"]] <- factor(autoMap[["assay"]])
     } else {
-        matches <- match(idConverter(colname, ...), rownames(colData))
+        ## convert by assay; identifier formats can differ between assays
+        ids <- lapply(
+            samps[lengths(samps) > 0L],
+            function(x) idConverter(x, ...)
+        )
+        matches <- match(unlist(ids, use.names = FALSE), rownames(colData))
         if (length(matches) && all(is.na(matches)))
             stop("no way to map colData to ExperimentList")
         primary <- rownames(colData)[matches]
