@@ -19,7 +19,7 @@ Authors@R: c(
            comment = c(GrantNo. = "U24CA289073"))
   )
 Depends:
-    R (>= 4.5.0)
+    R (>= 4.7.0)
 Imports:
     AnnotationDbi,
     BiocGenerics,
