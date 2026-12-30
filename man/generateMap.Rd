@@ -21,8 +21,8 @@ generateMap(
 as rownames}
 
 \item{idConverter}{A function to be used against the sample or specimen
-identifiers to match those in the rownames of the \code{colData}
-(default NULL)}
+identifiers to match those in the rownames of the \code{colData}. It is
+called once for each assay that has samples (default \code{identity})}
 
 \item{sampleCol}{A single string indicating the sample identifiers
 column in the colData dataset}
